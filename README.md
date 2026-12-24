@@ -1,7 +1,7 @@
-# Local embeddings without an API key
+# Local embeddings starter: 384 numbers for a text, no API key
 
 <p align="center">
-  <a href="https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm"><img src="public/images/readme/local-embeddings-without-an-api-key.jpg" alt="Fractera | Local embeddings without an API key" width="880"></a>
+  <a href="https://fractera.ai/en/starters/embeddings"><img src="public/images/readme/embeddings-starter.jpg" alt="Fractera | Local embeddings starter: 384 numbers for a text, no API key" width="880"></a>
 </p>
 
 **Text becomes numbers at home.** This service turns words into vectors for the search, the graph and the memory of a [Fractera](https://github.com/Fractera/web4-node-starter-kit) node. No OpenAI key, no internet, and the texts do not leave the computer.
@@ -37,13 +37,13 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-it-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it does](#what-the-local-embeddings-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What it does
+## What the local embeddings starter does
 
 - **384 numbers for a text** from the model paraphrase-multilingual-MiniLM-L12-v2, about 50 languages.
 - **Fast.** A short text takes 6 to 25 milliseconds, measured on an Intel laptop.
@@ -51,11 +51,13 @@
 - **Checked model.** Every file of the model is compared with its fingerprint, and a changed file is refused.
 - **One source for all.** The vector store, the graph and the deep memory all count here, so their numbers fit together.
 
+For example: "Where is my parcel?" and "¿Dónde está mi paquete?" have no word in common. Their numbers come back nearly equal, and that is how a search in Spanish finds an answer in English.
+
 ## How it works
 
 The model sits in the memory of the service from the start, so there is nothing to wait for. A neighbour sends up to 256 texts in one call and gets the numbers back.
 
-More about it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
+The same starter told at length, with a call you can copy: [Local embeddings starter](https://fractera.ai/en/starters/embeddings). The idea behind it: [Knowledge graph and vectors without an LLM](https://fractera.ai/en/ai-workspace-architect/knowledge-graph-without-llm).
 
 ## Where it ends
 
