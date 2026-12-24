@@ -59,6 +59,12 @@ Search by meaning needs numbers, and the numbers usually come from a provider: a
 
 We did not want the ability to remember to depend on a paid key. A small model on every server costs about 0.8 GB of memory and frees three other services from any provider.
 
+## Claude Code lives inside: finish it for yourself
+
+It counts from day one, and the model is not a dogma. The Claude Code agent inside can put in another one, cut long texts or compare two models on your own questions.
+
+Tell it what you want in its Telegram bot, in plain words. It works only in the folder of this service and shows a preview, and you accept or refuse. A Claude subscription is needed, programming skills are not.
+
 ## What is inside
 
 - Model: paraphrase-multilingual-MiniLM-L12-v2, 235 MB. 384 numbers, about 50 languages.
