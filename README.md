@@ -37,13 +37,52 @@
 
 **One link installs it: the link to your fork of Fractera.** Paste it into Claude on your computer and the install window opens by itself. Fractera brings this repository along.
 
-[Get it free](#get-it-free) · [What it does](#what-the-local-embeddings-starter-does) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
+[Get it free](#get-it-free) · [What it solves](#what-the-local-embeddings-starter-solves) · [What is new](#what-is-new) · [Input and output](#input-and-output) · [Comparison](#compared-with-openai-and-ollama) · [Where it ends](#where-it-ends) · [What a new node starts with](#what-a-new-node-starts-with) · [For developers](#for-developers)
 
 <p align="center">
   <a href="https://github.com/Fractera/web4-node-starter-kit/fork"><img src="https://raw.githubusercontent.com/Fractera/web4-node-starter-kit/main/public/video/git-fork.gif" alt="Fork Fractera on GitHub" width="400"></a>
 </p>
 
-## What the local embeddings starter does
+## What the local embeddings starter solves
+
+Search by meaning needs numbers, and the numbers usually come from a provider: a key, a bill, and every text sent away. A person without a key gets nothing. This service counts them on your processor.
+
+"Where is my parcel?" and "¿Dónde está mi paquete?" have no word in common. Their numbers come back nearly equal, and that is how a search in Spanish finds an answer in English.
+
+## What is new
+
+- **Ready before the first payment.** There is no account to open, so search and memory work on day one.
+- **One ruler for everybody.** The store of vectors, the graph and the memory measure with the same model, so their results can be joined.
+- **The same on three systems.** Linux, macOS and Windows give equal vectors, and a check proves it on every push.
+
+## Why every Fractera server has it
+
+We did not want the ability to remember to depend on a paid key. A small model on every server costs about 0.8 GB of memory and frees three other services from any provider.
+
+## What is inside
+
+- Model: paraphrase-multilingual-MiniLM-L12-v2, 235 MB. 384 numbers, about 50 languages.
+- Engine: ONNX Runtime 1.21. Counts on the processor, no video card.
+- Binding: transformers.js 3.8.1. Cuts the text into tokens and averages.
+- Checking: SHA-256 of every file. A changed model is refused.
+- Doors: Next.js 16.2, HTTP. One call for counting, one for the state.
+
+## Input and output
+
+| Request | It takes | It returns |
+|---|---|---|
+| `POST /api/embed` | 1 to 256 texts | the model, the size 384 and the vectors |
+| `GET /api/embed-status` | the node key | ready or not and why, memory used, calls made |
+
+```
+POST /api/embed
+{ "texts": ["Where is my parcel?", "¿Dónde está mi paquete?"] }
+
+200 { "model": "paraphrase-multilingual-MiniLM-L12-v2", "dims": 384,
+      "vectors": [[0.0123, …], [0.0119, …]] }
+```
+
+## What you get
 
 - **384 numbers for a text** from the model paraphrase-multilingual-MiniLM-L12-v2, about 50 languages.
 - **Fast.** A short text takes 6 to 25 milliseconds, measured on an Intel laptop.
@@ -51,7 +90,20 @@
 - **Checked model.** Every file of the model is compared with its fingerprint, and a changed file is refused.
 - **One source for all.** The vector store, the graph and the deep memory all count here, so their numbers fit together.
 
-For example: "Where is my parcel?" and "¿Dónde está mi paquete?" have no word in common. Their numbers come back nearly equal, and that is how a search in Spanish finds an answer in English.
+## Compared with OpenAI and Ollama
+
+|  | This starter | OpenAI text-embedding-3 | Ollama |
+|---|---|---|---|
+| Where it counts | your computer | their cloud | your computer |
+| Key and bill | none | key, paid by tokens | none |
+| Numbers per text | 384 | 1,536 or 3,072 | 384 to 1,024, by model |
+| Longest text | 128 tokens | 8,192 tokens | depends on the model |
+| Choice of models | one, pinned | two | many |
+| Ready for the vectors, graph and memory | yes, connected | to be written | to be written |
+
+The facts about the others are from their own pages, 24 December 2026.
+
+Long documents and the finest shades of meaning go to OpenAI. A shelf of models to try goes to Ollama.
 
 ## How it works
 
